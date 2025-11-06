@@ -1,0 +1,17 @@
+[package]
+name = "pinocchio-ed25519-instruction"
+authors = ["Dean Little <@deanmlittle>"]
+description = "Pinocchio helper functions to deserialize ED25519 instructions"
+version = "0.1.2"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["lib"]
+
+[features]
+default = ["perf"]
+perf = []
+
+[dependencies]
+pinocchio = "^0.9.2"
