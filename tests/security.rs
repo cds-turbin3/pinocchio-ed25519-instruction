@@ -42,8 +42,12 @@ fn lay_offsets(buf: &mut [u8], base: usize, o: Ed25519SignatureOffsets) {
 
 const LOCAL: u16 = u16::MAX; // the sentinel for "data lives in this instruction"
 
+fn hex(b: &[u8]) -> String {
+    b.iter().map(|x| format!("{x:02x}")).collect()
+}
+
 fn head_hex(b: &[u8; 32]) -> String {
-    b[..4].iter().map(|x| format!("{x:02x}")).collect()
+    hex(&b[..4])
 }
 
 /// One signature whose `public_key_offset` points wherever the author says.
@@ -109,8 +113,8 @@ fn the_reported_signer_is_whatever_the_offset_points_at() {
          only the precompile (not this parser) stands between the offset and \
          the answer",
     );
-    md.check("honest parse returns the legitimate region", [0xBBu8; 32], honest);
-    md.check("tampered parse returns the author's region", [0xAAu8; 32], tampered);
+    md.check("honest parse returns the legitimate region", hex(&[0xBBu8; 32]), hex(&honest));
+    md.check("tampered parse returns the author's region", hex(&[0xAAu8; 32]), hex(&tampered));
 }
 
 /// FINDING (Low): `Ed25519Instruction::get_signer` rejects an offset that
