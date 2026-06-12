@@ -12,6 +12,15 @@ default:
 t:
     RUST_LOG=warn cargo test --test testsvm -- --nocapture --test-threads=1
 
+# Security findings suite (Report-narrated), on the shipped default (`perf`
+# on): shows the missing-guard abort and the structural-trust reads.
+sec:
+    RUST_LOG=warn cargo test --test security -- --nocapture --test-threads=1
+
+# The same findings with `perf` off: the bounds checks the default removes.
+sec-safe:
+    RUST_LOG=warn cargo test --no-default-features --test security -- --nocapture --test-threads=1
+
 # Same run, captured to snapshot.md (a fenced block under a heading), so a
 # run's output can be diffed against the last one.
 tt:
