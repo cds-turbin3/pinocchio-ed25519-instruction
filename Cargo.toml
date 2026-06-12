@@ -15,3 +15,12 @@ perf = []
 
 [dependencies]
 pinocchio = "^0.9.2"
+
+# Integration tests only (tests/testsvm.rs): the engine-as-oracle suite.
+# Dev-dependencies never enter the normal dependency graph, so consumers of
+# this library see nothing: `cargo tree -e normal` is unchanged.
+[dev-dependencies]
+litesvm-utils = { path = "../../../oss/upstream/anchor-litesvm/crates/litesvm-utils", features = ["precompiles"] }
+solana-ed25519-program = "3"
+solana-keypair = "3"
+solana-signer = "3"
